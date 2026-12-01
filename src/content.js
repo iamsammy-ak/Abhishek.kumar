@@ -9,7 +9,7 @@ export const person = {
   brand: ['Abhishek', 'kumar'],
   // The hero role cycles through these, in this order.
   roles: ['Software Engineer', 'AI Engineer', 'Management Engineer'],
-  bio: 'I build AI agents and machine learning products as a computer engineer, and validate them as a management engineer: technically sound and commercially justified.',
+  bio: 'I design and ship AI systems end to end: multi-agent orchestration, retrieval pipelines and machine learning models, each one measured against a baseline and a business case.',
   city: 'Turin, Italy',
   email: 'kumarabhishekk363@gmail.com',
   links: {
@@ -33,9 +33,9 @@ export const flowWords = [
 ]
 
 export const heroStats = [
-  { value: '3 yrs', label: 'shipping code and products with AI, since 2023' },
-  { value: '3', label: 'hackathon podiums in 2026, including two first places' },
-  { value: '11', label: 'AI-engineering systems, public on GitHub' },
+  { value: '3+ yrs', label: 'of experience shipping code and products with AI' },
+  { value: '3+', label: 'hackathon podiums' },
+  { value: '30+', label: 'products and projects built' },
 ]
 
 export const workStats = [

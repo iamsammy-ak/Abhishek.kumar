@@ -35,7 +35,7 @@ export function Hero() {
       <p className="based" data-build="type"><MapPin size={14} aria-hidden="true" />Based in {person.city}</p>
     </div>
     <ul className="hero-stats">
-      {heroStats.map(stat => <li key={stat.value} data-build="pop" data-label="stat"><strong>{stat.value}</strong><span>{stat.label}</span></li>)}
+      {heroStats.map(stat => <li key={stat.label} data-build="pop" data-label="stat"><strong>{stat.value}</strong><span>{stat.label}</span></li>)}
     </ul>
   </section>
 }
