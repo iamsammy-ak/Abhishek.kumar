@@ -9,7 +9,7 @@ export const person = {
   brand: ['Abhishek', 'kumar'],
   // The hero role cycles through these, in this order.
   roles: ['Software Engineer', 'AI Engineer', 'Management Engineer'],
-  bio: 'Building with AI since 2023: three years of shipping code and products. Agent systems, retrieval pipelines and ML models, each one benchmarked.',
+  bio: 'I design and ship AI systems end to end: multi-agent orchestration, retrieval pipelines and machine learning models, each one measured against a baseline.',
   city: 'Turin, Italy',
   email: 'kumarabhishekk363@gmail.com',
   links: {
@@ -28,18 +28,19 @@ export const flowWords = [
   'Context engineering', 'Orchestration', 'State machines', 'Benchmarks', 'Python', 'Pydantic', 'OpenRouter',
   'Ollama', 'Claude Code', 'spaCy', 'ScrapeGraphAI', 'XGBoost', 'FastAPI', 'Streamlit', 'SQL', 'PostgreSQL', 'SQLite', 'Docker', 'Git',
   'GitHub Actions', 'TypeScript', 'React', 'REST APIs', 'AWS', 'Power BI', 'DAX', 'MATLAB', 'n8n', 'Zapier',
-  'C++', 'C#', 'Automation', 'Data pipelines', 'Quant research', 'Backtesting',
+  'C++', 'C#', 'Automation', 'Data pipelines', 'Quant research', 'Backtesting', 'Copilot', 'Copilot Studio',
+  'Power Apps', 'Power Automate', 'Figma', 'Canva',
 ]
 
 export const heroStats = [
-  { value: '3 yrs', label: 'building with AI since 2023, shipping code and products' },
-  { value: '3', label: 'hackathon podiums in 2026, two of them first place' },
-  { value: '11', label: 'AI-engineering systems built, benchmarked and open on GitHub' },
+  { value: '3 yrs', label: 'shipping code and products with AI, since 2023' },
+  { value: '3', label: 'hackathon podiums in 2026, including two first places' },
+  { value: '11', label: 'AI-engineering systems, public on GitHub' },
 ]
 
 export const workStats = [
-  { value: '27.5% to 4.3%', label: 'wrong answers, self-correcting RAG against naive RAG on a synthetic benchmark' },
-  { value: '200', label: 'real process kills in chaos testing, with zero lost runs and zero duplicates' },
+  { value: '27.5% to 4.3%', label: 'wrong-answer rate, self-correcting RAG versus naive RAG on a synthetic benchmark' },
+  { value: '200', label: 'process kills in chaos testing, with no lost runs and no duplicates' },
   { value: '1,551', label: 'welding samples classified across thermal video, audio and sensor data' },
 ]
 
@@ -61,7 +62,7 @@ export const agentSystems = [
     slug: 'self-correcting-agentic-rag',
     name: 'Self-Correcting Agentic RAG',
     kind: 'Agentic retrieval',
-    summary: 'A retrieval pipeline that checks its own claims and abstains when the evidence is thin.',
+    summary: 'A retrieval pipeline that verifies its own claims and abstains when the evidence is insufficient.',
     points: [
       'Rewrites queries and retrieves in steps',
       'Verifies every claim against its citation',
@@ -87,7 +88,7 @@ export const agentSystems = [
     slug: 'durable-agent-state-machine',
     name: 'Durable Agent State Machine',
     kind: 'Agent runtime',
-    summary: 'A durable-execution runtime, so agent workflows survive a crash mid-run.',
+    summary: 'A durable-execution runtime that lets agent workflows survive a crash mid-run.',
     points: [
       'Typed state machine on a SQLite event journal, with checkpoints and replay',
       'Leases with fencing tokens and jittered retries',
@@ -100,7 +101,7 @@ export const agentSystems = [
     slug: 'trajectory-eval-gate',
     name: 'Trajectory Eval Gate',
     kind: 'Agent evaluation',
-    summary: 'Grades agent runs step by step and stops regressions before they merge.',
+    summary: 'Grades agent runs step by step and blocks regressions before they merge.',
     points: [
       'Step verdicts against golden DAGs',
       'A calibrated LLM-as-judge',
@@ -113,7 +114,7 @@ export const agentSystems = [
     slug: 'three-tier-agent-memory',
     name: 'Three-Tier Agent Memory',
     kind: 'Agent memory',
-    summary: 'Long-term memory for LLM agents that knows what to keep and what to forget.',
+    summary: 'Long-term memory for LLM agents that decides what to retain and what to discard.',
     points: [
       'Working scratchpad, TextRank-compressed episodes and versioned facts',
       'Supersession, importance scoring and TTL eviction',
@@ -182,8 +183,43 @@ export const moreSystems = [
 ].map(([slug, name, text]) => ({ slug, name, text, href: `${github}/${slug}` }))
 
 export const stackRows = [
-  ['Python', 'LLM agents', 'RAG', 'Model Context Protocol', 'Pydantic', 'OpenRouter', 'Ollama', 'Claude Code', 'ScrapeGraphAI', 'spaCy', 'XGBoost', 'FastAPI', 'Streamlit', 'Machine learning', 'LLM evals', 'Prompt design'],
-  ['SQL', 'PostgreSQL', 'SQL Server', 'SQLite', 'Docker', 'Git', 'TypeScript', 'React', 'Angular', 'REST APIs', 'C', 'C++', 'C#', 'ASP.NET Core', 'MATLAB', 'AWS', 'Power BI', 'DAX', 'Tableau', 'Excel', 'n8n', 'Zapier', 'JIRA', 'Notion', 'Figma'],
+  ['Python', 'LLM agents', 'RAG', 'Model Context Protocol', 'Pydantic', 'OpenRouter', 'Ollama', 'Claude Code', 'Microsoft 365 Copilot', 'Copilot Studio', 'ScrapeGraphAI', 'spaCy', 'XGBoost', 'FastAPI', 'Streamlit', 'Machine learning', 'LLM evals', 'Prompt design'],
+  ['SQL', 'PostgreSQL', 'SQL Server', 'SQLite', 'Docker', 'Git', 'TypeScript', 'React', 'Angular', 'REST APIs', 'C', 'C++', 'C#', 'ASP.NET Core', 'MATLAB', 'AWS', 'Power BI', 'Power Apps', 'Power Automate', 'DAX', 'Tableau', 'Excel', 'n8n', 'Zapier', 'JIRA', 'Notion', 'Figma', 'Canva'],
+]
+
+// The tools grid in the Stack section.
+export const tools = [
+  { title: 'AI assistants and agents', items: ['ChatGPT', 'Claude Code', 'Microsoft 365 Copilot', 'Copilot Studio', 'Ollama', 'OpenRouter'] },
+  { title: 'Microsoft Power Platform', items: ['Power Apps', 'Power Automate', 'Power BI', 'DAX', 'Excel', 'Microsoft Project'] },
+  { title: 'Automation and integration', items: ['n8n', 'Zapier', 'Model Context Protocol', 'ScrapeGraphAI', 'REST APIs'] },
+  { title: 'Engineering', items: ['Python', 'TypeScript', 'React', 'FastAPI', 'Docker', 'Git', 'GitHub Actions'] },
+  { title: 'Data and machine learning', items: ['SQL Server', 'PostgreSQL', 'SQLite', 'XGBoost', 'Streamlit', 'Tableau', 'MATLAB'] },
+  { title: 'Design and collaboration', items: ['Figma', 'Canva', 'Notion', 'JIRA', 'Trello', 'Asana'] },
+]
+
+// Earlier portfolio sites. Each card opens the live site.
+export const portfolios = [
+  {
+    name: 'A portfolio you ride through',
+    text: 'A scroll-driven 3D street at golden hour.',
+    tech: ['three.js', 'React Three Fiber'],
+    image: './portfolios/street.webp',
+    href: 'https://iamsammy-ak.github.io/ai-portfolio/',
+  },
+  {
+    name: 'A portfolio you walk through',
+    text: 'A hand-drawn 3D corridor, built without a build step.',
+    tech: ['three.js', 'GSAP'],
+    image: './portfolios/corridor.webp',
+    href: 'https://iamsammy-ak.github.io/portfolio/',
+  },
+  {
+    name: 'Part engineer, part machine',
+    text: 'A portrait-led portfolio that reveals more as you move and scroll.',
+    tech: ['HTML', 'JavaScript'],
+    image: './portfolios/machine.webp',
+    href: 'https://iamsammy-ak.github.io/portfolio2/',
+  },
 ]
 
 export const experience = [
@@ -191,34 +227,28 @@ export const experience = [
     date: 'Sep 2026 to now',
     title: 'Chief Technology Officer',
     org: 'Workbloom',
-    text: 'Lead technology for Workbloom, an expertise-on-demand platform that connects companies with independent professionals. Built its public website and animated landing page.',
+    text: 'Leading technology for Workbloom, an expertise-on-demand platform.',
   },
   {
     date: 'Apr to Sep 2026',
     tag: 'Internship',
     title: 'Quantitative Finance Trainee',
     org: 'D+A Strategies',
-    text: 'A student-led trainee programme on how quantitative research informs trading and investment decisions: market research on financial and macroeconomic data, quantitative analysis with mathematical models, and strategy evaluation through historical backtesting.',
+    text: 'Completed a student-led trainee programme on how quantitative research informs trading and investment decisions. It covered market research on financial and macroeconomic data, quantitative analysis with mathematical models, and strategy evaluation through historical backtesting.',
   },
   {
     date: 'Jan to Jun 2025',
     tag: 'Internship',
     title: 'Technical Management Trainee',
     org: 'OpenSky VR Italia',
-    text: 'Built a property platform for a real-estate startup with React, Angular and RESTful APIs, backed by a SQL database across three integrated systems. Delivered the MVP in six months with a six-person team and cut property presentation time by about 30%.',
+    text: 'Built a property platform for a real-estate startup using React, Angular and RESTful APIs, supported by a SQL database spanning three integrated systems. Delivered the MVP in six months with a six-person cross-functional team and reduced property presentation time by approximately 30%.',
   },
   {
     date: 'Sep 2023 to Dec 2024',
     tag: 'Internship',
     title: 'Junior Data Analyst',
     org: 'Fibzio',
-    text: 'Queried MS SQL and PostgreSQL and built Power BI dashboards tracking 10+ service metrics. Reporting turnaround down 40%, network incidents down 20%, and client training that raised satisfaction by 25%.',
-  },
-  {
-    date: 'Nov 2022 to Jun 2023',
-    title: 'Marketing Manager',
-    org: 'AIESEC',
-    text: 'Led a volunteer team of 10+, coordinating event logistics and tracking campaign performance.',
+    text: 'Queried MS SQL and PostgreSQL datasets and built Power BI dashboards tracking more than ten service metrics. Reduced reporting turnaround by 40% and network incidents by 20%, and delivered client training that raised satisfaction by 25%.',
   },
 ]
 
@@ -228,40 +258,40 @@ export const hackathons = [
     place: '1st place',
     title: 'LOKI Urban Monitoring Hackathon',
     org: 'CityX',
-    text: 'A civic intelligence platform: LLMs classify street reports, geospatial matching merges duplicates and a rule-based risk engine ranks what to fix first.',
+    text: 'Built a civic intelligence platform in which LLMs classify street reports, geospatial matching merges duplicates and a rule-based risk engine prioritises repairs.',
   },
   {
     date: 'Jun 2026',
     tag: 'Solo, six hours',
     title: 'RedCarbon AI for Security Hackathon',
     org: 'OmniPilot',
-    text: 'A multi-agent SOC copilot: log investigation mapped to MITRE ATT&CK, NIS2 compliance drafts and a honeypot that traps prompt-injection attempts.',
+    text: 'Built a multi-agent SOC copilot covering log investigation mapped to MITRE ATT&CK, NIS2 compliance drafting and a honeypot that traps prompt-injection attempts.',
   },
   {
     date: 'Apr 2026',
     title: 'Reply AI Agent Challenge 2026',
     org: 'External Edition',
-    text: 'A six-hour online challenge to design AI agents that detect suspicious financial transactions.',
+    text: 'Designed AI agents to detect suspicious financial transactions in a six-hour online challenge.',
   },
   {
     date: 'Mar 2026',
     place: '2nd place',
     title: 'Automation Hackathon',
     org: 'Procure X',
-    text: 'A supply-chain risk radar built in five hours: one n8n orchestrator, seven sub-workflows and supplier intelligence for 1,000+ vendors.',
+    text: 'Built a supply-chain risk radar in five hours, with one n8n orchestrator, seven sub-workflows and supplier intelligence for more than 1,000 vendors.',
   },
   {
     date: 'Feb 2026',
     place: '1st place',
     title: 'Therness Hackathon',
     org: 'Weld AI',
-    text: 'Classified welding defects from 1,551 samples of thermal video, audio and sensor data with calibrated XGBoost.',
+    text: 'Classified welding defects across 1,551 samples of thermal video, audio and sensor data using calibrated XGBoost.',
   },
   {
     date: 'Feb 2026',
     title: 'AI4Purpose Hackathon',
     org: 'SNETIA',
-    text: 'A multi-hazard early-warning platform for Italy: earthquake detection from INGV seismic signals, heatwave and flood-risk outlooks, and a mobile SOS map. Built at the Apple Developer Academy in Naples.',
+    text: 'Built a multi-hazard early-warning platform for Italy at the Apple Developer Academy in Naples, combining earthquake detection from INGV seismic signals, heatwave and flood-risk outlooks, and a mobile SOS map.',
   },
 ]
 
@@ -269,7 +299,7 @@ export const universityProjects = [
   {
     name: 'SmartStop',
     kind: 'Challenge@PoliTO, February to June 2026',
-    summary: 'Lets passengers in Turin ask for boarding assistance before their bus reaches the stop.',
+    summary: 'Allows passengers in Turin to request boarding assistance before their bus reaches the stop.',
     points: [
       'A 7-inch touchscreen kiosk where a passenger picks a bus line and requests help',
       'The driver sees the request on an in-vehicle LCD and hears it in Italian and English',
@@ -281,7 +311,7 @@ export const universityProjects = [
   {
     name: 'Automotive Business Simulation',
     kind: 'Strategy & Organization, February to June 2026',
-    summary: 'Ran a simulated car manufacturer with my team, setting strategy each week across four vehicle segments.',
+    summary: 'Managed a simulated car manufacturer as a team, setting strategy each week across four vehicle segments.',
     points: [
       'Chose features, prices and marketing priorities for each segment',
       'Balanced production capacity, plant investment, R&D, quality and staffing against available funds',
@@ -303,7 +333,7 @@ export const universityProjects = [
   {
     name: 'Unilever Financial & Strategic Analysis',
     kind: 'Accounting and Corporate Finance, September 2025 to January 2026',
-    summary: 'Analysed Unilever’s financial performance from 2019 to 2024 with my team.',
+    summary: 'Analysed Unilever’s financial performance from 2019 to 2024 as a team.',
     points: [
       'Working capital: customers pay in under 25 days, suppliers are paid after more than 110',
       'Compared margins, returns on equity and assets, leverage and interest coverage',
@@ -333,14 +363,21 @@ export const leadership = [
     date: 'Apr 2023 to now',
     title: 'President',
     org: 'Politecnico Indian Students Association',
-    text: 'Governor from 2023, Event Manager from 2024 and President since September 2025. Lead planning and initiatives for 1,000+ students, and organised a Red Bull-sponsored chess tournament with 400+ participants.',
+    text: 'Served as Governor from 2023 and Event Manager from 2024 before becoming President in September 2025. Lead planning and initiatives for more than 1,000 students, and organised a Red Bull-sponsored chess tournament with over 400 participants.',
   },
   {
     date: 'May to Jul 2024',
     tag: 'Volunteer',
     title: 'Logistics Coordinator',
     org: 'Torino 2025 FISU Games',
-    text: 'Coordinated logistics across 5+ venues, from pre-event inspections to on-site execution.',
+    text: 'Coordinated logistics across more than five venues, from pre-event inspections to on-site execution.',
+  },
+  {
+    date: 'Nov 2022 to Jun 2023',
+    tag: 'Volunteer',
+    title: 'Marketing Manager',
+    org: 'AIESEC',
+    text: 'Led a volunteer team of more than ten, coordinating event logistics and tracking campaign performance.',
   },
 ]
 
@@ -358,8 +395,8 @@ export const certifications = [
 ]
 
 export const about = [
-  'I’m a computer engineer who has been building with AI since 2023. I make agentic systems: orchestration, retrieval, memory, evaluation, and the tooling that connects a model to real software. Each one ships with a benchmark and a baseline to beat, because I don’t trust a system I can’t measure.',
-  'Before agents I worked with data, building Power BI and SQL reporting at Fibzio and then a 3D property platform at OpenSky VR Italia. Today I’m CTO at Workbloom, study Engineering Management at Politecnico di Torino, and lead a community of 1,000+ students as president of its Indian Students Association.',
+  'I am a computer engineer focused on agentic AI. I design and build the systems that make language models dependable in practice: orchestration, retrieval, memory, evaluation, and the tooling that connects a model to real software. Each system ships with a benchmark and a baseline, because I would rather measure performance than assume it.',
+  'My background is in data and product delivery. I built Power BI and SQL reporting at Fibzio, then a property platform at OpenSky VR Italia. I now lead technology at Workbloom while completing an M.Sc. in Engineering Management at Politecnico di Torino, where I also serve as president of the Indian Students Association, a community of more than 1,000 students.',
 ]
 
 export const skills = [
@@ -369,21 +406,31 @@ export const skills = [
   },
   {
     title: 'Machine learning and data',
-    items: ['Multimodal classification', 'XGBoost and grouped cross-validation', 'Hybrid retrieval and reranking', 'Python and SQL', 'Power BI and DAX', 'MATLAB'],
+    items: ['Multimodal classification', 'Gradient boosting and cross-validation', 'Hybrid retrieval and reranking', 'Data analysis and BI reporting', 'Financial and ratio analysis', 'Quantitative research and backtesting'],
   },
   {
     title: 'Engineering',
-    items: ['TypeScript and React', 'REST APIs', 'Docker', 'PostgreSQL and SQLite', 'Git and GitHub Actions', 'C, C++ and C#'],
+    items: ['Full-stack web development', 'API design', 'Database design', 'Containerised deployment', 'CI/CD pipelines', 'Workflow automation'],
   },
   {
-    title: 'Delivery',
-    items: ['Project management', 'Client training', 'Public speaking', 'Market research', 'JIRA, Notion and Figma', 'Hindi, English and basic Italian'],
+    title: 'Leadership and delivery',
+    items: ['Product and project management', 'Team leadership', 'Client training', 'Public speaking', 'Market research', 'Hindi, English and basic Italian'],
   },
 ]
 
 export const principles = [
-  { title: 'Measure it', text: 'Every system ships with a seeded benchmark and a baseline. If it can’t be measured, it isn’t finished.' },
-  { title: 'Abstain before guessing', text: 'An agent that says “I don’t know” is worth more than one that is confidently wrong.' },
-  { title: 'Type the hand-offs', text: 'Agents fail at the seams, so the contracts between them are typed and checked.' },
-  { title: 'Keep a human in the loop', text: 'Approval gates wherever a decision carries real consequences.' },
+  { title: 'Measure everything', text: 'Every system ships with a seeded benchmark and a baseline. Work that cannot be measured is not finished.' },
+  { title: 'Abstain before guessing', text: 'An agent that says “I don’t know” is more valuable than one that is confidently wrong.' },
+  { title: 'Type the hand-offs', text: 'Agents fail at the seams, so the contracts between them are typed and validated.' },
+  { title: 'Keep a human in the loop', text: 'Approval gates stay in place wherever a decision carries real consequences.' },
+]
+
+// How a product goes from an idea to production. A real sequence, so it is numbered.
+export const shippingSteps = [
+  { title: 'Find the real problem', text: 'Start with the user and the pain, not the technology. An idea earns its place only when the problem is specific and worth solving.' },
+  { title: 'Break it down', text: 'Decompose the problem into small parts that can be built, tested and owned independently.' },
+  { title: 'Scope the MVP', text: 'Cut everything that does not prove the core value, and define what success looks like before writing code.' },
+  { title: 'Prototype fast', text: 'Reach a working demo in hours or days. Speed turns assumptions into evidence.' },
+  { title: 'Validate and iterate', text: 'Put it in front of real users, measure against a baseline and let the results decide what to build next.' },
+  { title: 'Ship to production', text: 'Harden what works with tests, evaluation gates, monitoring and human approval, then release and keep improving.' },
 ]

@@ -4,7 +4,7 @@ import { createTour } from './agents/tour.js'
 import Dock from './ui/Dock.jsx'
 import { WordFlow } from './ui/Effects.jsx'
 import { flowWords } from './content.js'
-import { Header, Hero, Work, Stack, Record, About, Contact } from './ui/Sections.jsx'
+import { Header, Hero, Work, Portfolios, Stack, Record, About, Contact } from './ui/Sections.jsx'
 
 // The inline script in index.html decides these before the first paint.
 const startWithAgents = Boolean(window.__agents)
@@ -118,6 +118,7 @@ export default function App() {
     <main>
       <Hero />
       <Work />
+      <Portfolios />
       <Stack />
       <Record />
       <About />
