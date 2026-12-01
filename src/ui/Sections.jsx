@@ -2,7 +2,7 @@ import { ArrowUpRight, Download, Mail, MapPin } from 'lucide-react'
 import { TextGlitch } from './Effects.jsx'
 import {
   person, heroStats, workStats, agentSystems, hackathonBuilds, moreSystems,
-  stackRows, record, certificates, about, skills, principles,
+  stackRows, experience, hackathons, universityProjects, education, leadership, certifications, about, skills, principles,
 } from '../content.js'
 
 // lucide-react no longer ships brand marks, so these two are drawn here.
@@ -29,7 +29,7 @@ export function Hero() {
       <p className="hello" data-build="type">Hello, I’m</p>
       <h1 data-build="type" data-label="h1">Abhishek<br />Kumar</h1>
       <p className="role" data-build="wipe" data-label="role"><span className="sr-only">Software, AI and management engineer</span><TextGlitch words={person.roles} /></p>
-      <p className="bio" data-build="type">I build agentic AI systems: orchestration, retrieval, memory and evaluation, each one benchmarked.</p>
+      <p className="bio" data-build="type">{person.bio}</p>
       <a className="btn" href="#work" data-build="pop" data-label="button">View work</a>
       <p className="based" data-build="type"><MapPin size={14} aria-hidden="true" />Based in {person.city}</p>
     </div>
@@ -65,7 +65,7 @@ export function Work() {
     <div className="group-head"><h3 data-build="type">Agent systems</h3><p data-build="type">The parts a dependable agent needs: orchestration, retrieval, tools, durability, evaluation and memory.</p></div>
     <div className="cards">{agentSystems.map(project => <Card key={project.slug} project={project} />)}</div>
 
-    <div className="group-head"><h3 data-build="type">Machine learning, on a deadline</h3><p data-build="type">Three hackathons in 2026, three podiums.</p></div>
+    <div className="group-head"><h3 data-build="type">Machine learning, on a deadline</h3><p data-build="type">The three podium builds from six hackathons in 2026.</p></div>
     <div className="cards">{hackathonBuilds.map(project => <Card key={project.name} project={project} />)}</div>
 
     <div className="group-head"><h3 data-build="type">More from the lab</h3><p data-build="type">Retrieval, security, tooling and applied assistants.</p></div>
@@ -99,24 +99,47 @@ export function Stack() {
   </section>
 }
 
+function Timeline({ items }) {
+  return <ol className="timeline">
+    {items.map(item => <li className={`t-item${item.place ? ' is-podium' : ''}`} key={item.title} data-build="pop" data-label="entry">
+      <p className="t-date">{item.date}</p>
+      <span className="t-rail" aria-hidden="true" />
+      <div className="t-body">
+        <h4>{item.title}<span>{item.org}</span>{item.place && <span className="place">{item.place}</span>}{item.tag && <span className="t-tag">{item.tag}</span>}</h4>
+        <p>{item.text}</p>
+      </div>
+    </li>)}
+  </ol>
+}
+
 export function Record() {
   return <section id="record" className="section">
     <div className="section-head">
       <h2 className="display" data-build="wipe" data-label="h2">The record</h2>
-      <div className="section-aside"><p data-build="type">Hackathons, experience and education, newest first.</p></div>
+      <div className="section-aside"><p data-build="type">Work, hackathons, university projects, education and certifications, each newest first.</p></div>
     </div>
-    <ol className="timeline">
-      {record.map(item => <li className={`t-item${item.place ? ' is-podium' : ''}`} key={item.title} data-build="pop" data-label="entry">
-        <p className="t-date">{item.date}</p>
-        <span className="t-rail" aria-hidden="true" />
-        <div className="t-body">
-          <p className="t-type">{item.type}{item.place && <span className="place">{item.place}</span>}</p>
-          <h3>{item.title}<span>{item.org}</span></h3>
-          <p>{item.text}</p>
-        </div>
+
+    <div className="group-head"><h3 data-build="type">Work experience</h3></div>
+    <Timeline items={experience} />
+
+    <div className="group-head"><h3 data-build="type">Hackathons</h3><p data-build="type">Six in 2026, with three podiums.</p></div>
+    <Timeline items={hackathons} />
+
+    <div className="group-head"><h3 data-build="type">University projects</h3><p data-build="type">Coursework and challenges at Politecnico di Torino.</p></div>
+    <div className="cards cards-two">{universityProjects.map(project => <Card key={project.name} project={project} />)}</div>
+
+    <div className="group-head"><h3 data-build="type">Education</h3></div>
+    <Timeline items={education} />
+
+    <div className="group-head"><h3 data-build="type">Leadership and volunteering</h3></div>
+    <Timeline items={leadership} />
+
+    <div className="group-head"><h3 data-build="type">Licenses and certifications</h3></div>
+    <ul className="certs">
+      {certifications.map(item => <li className="cert" key={item.name} data-build="pop" data-label="cert">
+        <strong>{item.name}</strong><span>{item.issuer}, {item.date}</span>
       </li>)}
-    </ol>
-    <p className="certificates" data-build="type"><strong>Certificates</strong>{certificates.join(', ')}</p>
+    </ul>
   </section>
 }
 
