@@ -40,6 +40,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
 
 .display { font: 400 clamp(54px, 8.6vw, 132px)/0.94 var(--display); text-transform: uppercase; letter-spacing: 0.004em; }
 
+/* ---- animated background ------------------------------------------------- */
+
+.word-flow { position: fixed; inset: 0; z-index: 0; overflow: hidden; contain: strict; pointer-events: none; background: var(--bg); }
+.word-flow canvas { display: block; width: 100%; height: 100%; }
+main { position: relative; z-index: 1; }
+
 /* ---- buttons ------------------------------------------------------------ */
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 24px; border: 1px solid transparent; border-radius: 999px; background: var(--red); color: #0a0a0a; font-weight: 600; font-size: 15px; white-space: nowrap; transition: background-color .18s, border-color .18s, color .18s, translate .12s; }
@@ -76,19 +82,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
   -webkit-background-clip: text; background-clip: text; animation: sheen 8s ease-in-out infinite; }
 @keyframes sheen { 0%, 30% { background-position: 100% 0, 0 0; } 70%, 100% { background-position: 0% 0, 0 0; } }
 
-.hero-figure { position: relative; grid-column: 2; grid-row: 1; align-self: end; height: min(84svh, 800px); aspect-ratio: 950 / 1980; }
-.hero-figure::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: -8%; width: 230%; aspect-ratio: 1.45; translate: -50% 0; background: radial-gradient(closest-side, rgba(255, 59, 47, .5), rgba(255, 59, 47, .16) 52%, transparent 74%); }
-.hero-figure img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: grayscale(1) contrast(1.08); -webkit-mask-image: linear-gradient(#000 70%, transparent 98%); mask-image: linear-gradient(#000 70%, transparent 98%); }
+/* Taller than the hero and pushed down past its edge, so the frame is waist-up. */
+.hero-figure { position: relative; grid-column: 2; grid-row: 1; align-self: end; height: min(112svh, 1120px); margin-bottom: max(-26svh, -260px); aspect-ratio: 950 / 1980; }
+.hero-figure::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 14%; width: 210%; aspect-ratio: 1.45; translate: -50% 0; background: radial-gradient(closest-side, rgba(255, 59, 47, .5), rgba(255, 59, 47, .16) 52%, transparent 74%); }
+.hero-figure img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: grayscale(1) contrast(1.08); -webkit-mask-image: linear-gradient(#000 52%, transparent 77%); mask-image: linear-gradient(#000 52%, transparent 77%); }
 
-.hero-intro { grid-column: 1; grid-row: 1; align-self: end; max-width: 460px; padding-bottom: max(10svh, 84px); }
+/* Above the photo, which is positioned and would otherwise paint over the text. */
+.hero-intro, .hero-stats { position: relative; z-index: 2; }
+.hero-intro { grid-column: 1; grid-row: 1; align-self: end; max-width: 460px; padding-bottom: max(7svh, 68px); }
 .hello { width: max-content; margin: 0 0 4px 2px; font: 400 clamp(28px, 2.5vw, 38px)/1 var(--brush); color: var(--soft); rotate: -4deg; transform-origin: 0 100%; }
-.hero h1 { font: 400 clamp(64px, 7.4vw, 120px)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.004em; }
-.role { margin-top: 18px; font: 500 15px/1.45 var(--mono); color: var(--red); }
+.hero h1 { font: 400 clamp(60px, 6.5vw, 108px)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.004em; }
+.role { margin-top: 16px; font: 700 clamp(19px, 1.75vw, 25px)/1.1 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: var(--red); }
+
+/* The changing role. Every phrase is stacked in one grid cell, so the widest sets the size. */
+.glitch { position: relative; isolation: isolate; display: inline-grid; grid-template-columns: minmax(0, 1fr); max-width: 100%; overflow: clip; vertical-align: top; white-space: nowrap; }
+.glitch-reserve, .glitch-text, .glitch-ghost { grid-area: 1 / 1; min-width: 0; padding-block: 0.12em; }
+.glitch-reserve { visibility: hidden; pointer-events: none; }
+.glitch-text { position: relative; z-index: 2; align-self: start; }
+.glitch-ghost { opacity: 0; transform: translate(0.04em, -0.08em); }
+.glitch-bar { position: absolute; z-index: -1; inset: 18% 0; opacity: 0; background: color-mix(in srgb, currentColor 28%, transparent); }
 .bio { max-width: 40ch; margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.55; }
 .hero-intro .btn { margin-top: 26px; }
 .based { display: flex; align-items: center; gap: 8px; margin-top: 22px; font: 500 12.5px/1 var(--mono); color: var(--dim); }
 
-.hero-stats { grid-column: 3; grid-row: 1; justify-self: end; align-self: end; display: grid; gap: 22px; width: min(100%, 250px); padding-bottom: max(10svh, 84px); }
+.hero-stats { grid-column: 3; grid-row: 1; justify-self: end; align-self: end; display: grid; gap: 22px; width: min(100%, 250px); padding-bottom: max(7svh, 68px); }
 .hero-stats li { padding-top: 14px; border-top: 1px solid var(--line-strong); }
 .hero-stats strong { display: block; font: 400 clamp(46px, 4.4vw, 66px)/1 var(--display); }
 .hero-stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
@@ -258,8 +275,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
   .site-header nav { display: none; }
   .hero { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; padding-top: 76px; }
   .hero-word { top: 96px; font-size: 21.6vw; transform: translateX(-50%) scaleY(1.55); }
-  .hero-figure { grid-column: 1; grid-row: 1; justify-self: center; height: min(60svh, 480px); margin-top: 40px; }
-  .hero-intro { grid-column: 1; grid-row: 2; max-width: none; margin-top: -56px; padding-bottom: 0; }
+  .hero-figure { grid-column: 1; grid-row: 1; justify-self: center; height: min(92svh, 760px); margin: 34px 0 0; }
+  .hero-intro { grid-column: 1; grid-row: 2; max-width: none; margin-top: min(-36svh, -290px); padding-bottom: 0; }
   .hero h1 { font-size: clamp(58px, 17vw, 96px); }
   .hero-stats { grid-column: 1; grid-row: 3; justify-self: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: auto; padding: 34px 0 8px; }
   .hero-stats strong { font-size: 40px; }
@@ -295,8 +312,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-o
   html { scroll-behavior: auto; }
   html:not(.build-mode) .hero-word, html:not(.build-mode) .marquee-track { animation: none; }
   html:not(.build-mode) .marquee { overflow-x: auto; }
+  .glitch-bar, .glitch-ghost { display: none; }
 }
 
 @media print {
-  .dock, .site-header, .agent-layer, #boot { display: none !important; }
+  .dock, .site-header, .agent-layer, .word-flow, #boot { display: none !important; }
 }

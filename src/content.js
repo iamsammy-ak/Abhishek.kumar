@@ -7,7 +7,8 @@ const github = 'https://github.com/iamsammy-ak'
 export const person = {
   name: 'Abhishek Kumar',
   brand: ['Abhishek', 'kumar'],
-  role: 'AI agents & machine learning engineer',
+  // The hero role cycles through these, in this order.
+  roles: ['Software Engineer', 'AI Engineer', 'Management Engineer'],
   bio: 'I build agentic AI systems: multi-agent orchestration, retrieval, memory and evaluation, each one benchmarked. Computer engineer, now studying Engineering Management at Politecnico di Torino.',
   city: 'Turin, Italy',
   email: 'kumarabhishekk363@gmail.com',
@@ -17,6 +18,18 @@ export const person = {
     cv: './Abhishek_Kumar_CV.pdf',
   },
 }
+
+// Words that drift through the animated background. Only letters, digits and & - + # . / are drawn.
+export const flowWords = [
+  'AI agents', 'Agentic AI', 'LLM', 'RAG', 'GraphRAG', 'MCP', 'Multi-agent', 'Tool calling', 'Agent memory',
+  'Machine learning', 'Deep learning', 'Neural networks', 'Transformers', 'Embeddings', 'Vector search',
+  'Fine-tuning', 'Inference', 'Multimodal', 'Computer vision', 'NLP', 'Classification', 'Reranking', 'BM25',
+  'Knowledge graphs', 'Semantic cache', 'Guardrails', 'Evals', 'LLM-as-judge', 'Prompt design',
+  'Context engineering', 'Orchestration', 'State machines', 'Benchmarks', 'Python', 'Pydantic', 'OpenRouter',
+  'Ollama', 'Claude Code', 'spaCy', 'ScrapeGraphAI', 'SQL', 'PostgreSQL', 'SQLite', 'Docker', 'Git',
+  'GitHub Actions', 'TypeScript', 'React', 'REST APIs', 'AWS', 'Power BI', 'DAX', 'MATLAB', 'n8n', 'Zapier',
+  'C++', 'C#', 'Automation', 'Data pipelines', 'Quant research', 'Backtesting',
+]
 
 export const heroStats = [
   { value: '3', label: 'AI hackathon podiums in 2026, two of them first place' },
@@ -170,12 +183,26 @@ export const stackRows = [
 
 export const record = [
   {
+    date: 'Sep 2026 to now',
+    type: 'Experience',
+    title: 'Chief Technology Officer',
+    org: 'Workbloom',
+    text: 'Lead technology for Workbloom, an expertise-on-demand platform that connects companies with independent professionals. Built its public website and animated landing page.',
+  },
+  {
     date: 'Oct 2026',
     type: 'Hackathon',
     place: '1st place',
     title: 'LOKI Urban Monitoring Hackathon',
     org: '404: Pothole Not Found',
     text: 'Built cityX, an AI-powered civic intelligence platform with classification, geospatial analysis, duplicate detection and risk-based prioritisation.',
+  },
+  {
+    date: 'Apr to Sep 2026',
+    type: 'Internship',
+    title: 'Quantitative Finance Trainee',
+    org: 'D+A Strategies',
+    text: 'A student-led trainee programme on how quantitative research informs trading and investment decisions: market research on financial and macroeconomic data, quantitative analysis with mathematical models, and strategy evaluation through historical backtesting.',
   },
   {
     date: 'Mar 2026',
@@ -248,7 +275,7 @@ export const certificates = ['McKinsey Forward Program', 'INSIDE LVMH Certificat
 
 export const about = [
   'I’m a computer engineer who builds agentic AI systems: orchestration, retrieval, memory, evaluation, and the tooling that connects a model to real software. Each one ships with a benchmark and a baseline to beat, because I don’t trust a system I can’t measure.',
-  'Before agents I worked with data, building Power BI and SQL reporting at Fibzio and then a 3D property platform at OpenSky VR Italia. Today I study Engineering Management at Politecnico di Torino and lead a community of 1,000+ students as president of its Indian Students Association.',
+  'Before agents I worked with data, building Power BI and SQL reporting at Fibzio and then a 3D property platform at OpenSky VR Italia. Today I’m CTO at Workbloom, study Engineering Management at Politecnico di Torino, and lead a community of 1,000+ students as president of its Indian Students Association.',
 ]
 
 export const skills = [

@@ -2,7 +2,7 @@ import { Clapperboard, Pause, Play, Square } from 'lucide-react'
 
 // The small control bar. Shortcuts: P pauses, A turns the agents on or off, T runs the tour.
 export default function Dock({ agentsOn, paused, touring, canPause, onPause, onAgents, onTour }) {
-  return <div className="dock" role="toolbar" aria-label="Animation controls">
+  return <div className="dock" role="toolbar" aria-label="Animation controls" data-wf-solid="">
     <button type="button" onClick={onPause} disabled={!canPause} aria-pressed={paused}>
       {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
       <span>{paused ? 'Resume' : 'Pause'}</span><kbd>P</kbd>

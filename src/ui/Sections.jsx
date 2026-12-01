@@ -1,4 +1,5 @@
 import { ArrowUpRight, Download, Mail, MapPin } from 'lucide-react'
+import { TextGlitch } from './Effects.jsx'
 import {
   person, heroStats, workStats, agentSystems, hackathonBuilds, moreSystems,
   stackRows, record, certificates, about, skills, principles,
@@ -21,13 +22,13 @@ export function Header() {
 export function Hero() {
   return <section id="top" className="hero">
     <div className="hero-word" data-build="wipe" aria-hidden="true">PORTFOLIO</div>
-    <div className="hero-figure" data-build="pop" data-label="photo">
+    <div className="hero-figure" data-build="pop" data-label="photo" data-wf-dim="">
       <img src="./headshot.webp" alt="Abhishek Kumar in a pinstripe suit" width="950" height="1980" fetchPriority="high" />
     </div>
     <div className="hero-intro">
       <p className="hello" data-build="type">Hello, I’m</p>
       <h1 data-build="type" data-label="h1">Abhishek<br />Kumar</h1>
-      <p className="role" data-build="type">{person.role}</p>
+      <p className="role" data-build="wipe" data-label="role"><span className="sr-only">Software, AI and management engineer</span><TextGlitch words={person.roles} /></p>
       <p className="bio" data-build="type">I build agentic AI systems: orchestration, retrieval, memory and evaluation, each one benchmarked.</p>
       <a className="btn" href="#work" data-build="pop" data-label="button">View work</a>
       <p className="based" data-build="type"><MapPin size={14} aria-hidden="true" />Based in {person.city}</p>
@@ -39,7 +40,7 @@ export function Hero() {
 }
 
 function Card({ project }) {
-  return <article className="card" data-build="pop">
+  return <article className="card" data-build="pop" data-wf-solid="">
     <p className="card-kind">{project.place && <span className="place">{project.place}</span>}{project.kind}</p>
     <h4>{project.name}</h4>
     <p className="card-summary">{project.summary}</p>
@@ -78,7 +79,7 @@ export function Work() {
 }
 
 function Marquee({ items, alt, seconds }) {
-  return <div className={`marquee${alt ? ' alt' : ''}`} data-build="wipe" data-label="marquee" style={{ '--dur': `${seconds}s` }}>
+  return <div className={`marquee${alt ? ' alt' : ''}`} data-build="wipe" data-label="marquee" data-wf-quiet="" style={{ '--dur': `${seconds}s` }}>
     <div className="marquee-track">
       {[0, 1].map(copy => <ul className="marquee-group" key={copy} aria-hidden={copy === 1 || undefined}>
         {items.map(item => <li className="marquee-item" key={item}>{item}</li>)}
@@ -125,7 +126,7 @@ export function About() {
       <h2 className="display" data-build="wipe" data-label="h2">About</h2>
     </div>
     <div className="about-grid">
-      <div className="portrait" data-build="pop" data-label="photo"><img src="./portrait.webp" alt="Abhishek Kumar, smiling" width="960" height="1130" decoding="async" /></div>
+      <div className="portrait" data-build="pop" data-label="photo" data-wf-solid=""><img src="./portrait.webp" alt="Abhishek Kumar, smiling" width="960" height="1130" decoding="async" /></div>
       <div className="about-text">{about.map(paragraph => <p key={paragraph} data-build="type">{paragraph}</p>)}</div>
     </div>
     <div className="skills">
@@ -133,14 +134,14 @@ export function About() {
     </div>
     <div className="group-head"><h3 data-build="type">Four principles I work by</h3></div>
     <div className="principles">
-      {principles.map(item => <div key={item.title} data-build="pop" data-label="principle"><h4>{item.title}</h4><p>{item.text}</p></div>)}
+      {principles.map(item => <div key={item.title} data-build="pop" data-label="principle" data-wf-solid=""><h4>{item.title}</h4><p>{item.text}</p></div>)}
     </div>
   </section>
 }
 
 export function Contact() {
   return <section id="contact" className="section contact">
-    <div className="cta" data-build="pop" data-label="cta">
+    <div className="cta" data-build="pop" data-label="cta" data-wf-solid="">
       <div>
         <h2>Let’s build something that ships.</h2>
         <p>Tell me about the agent, retrieval or machine learning problem you’re working on.</p>

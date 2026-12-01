@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createEngine } from './agents/engine.js'
 import { createTour } from './agents/tour.js'
 import Dock from './ui/Dock.jsx'
+import { WordFlow } from './ui/Effects.jsx'
+import { flowWords } from './content.js'
 import { Header, Hero, Work, Stack, Record, About, Contact } from './ui/Sections.jsx'
 
 // The inline script in index.html decides these before the first paint.
@@ -110,6 +112,7 @@ export default function App() {
   }, [toggleTour, toggleAgents, togglePause])
 
   return <>
+    <WordFlow words={flowWords} />
     <a className="skip-link" href="#work">Skip to work</a>
     <Header />
     <main>
