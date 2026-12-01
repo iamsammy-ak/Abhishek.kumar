@@ -9,7 +9,7 @@ export const person = {
   brand: ['Abhishek', 'kumar'],
   // The hero role cycles through these, in this order.
   roles: ['Software Engineer', 'AI Engineer', 'Management Engineer'],
-  bio: 'I design and ship AI systems end to end: multi-agent orchestration, retrieval pipelines and machine learning models, each one measured against a baseline.',
+  bio: 'I build AI agents and machine learning products as a computer engineer, and validate them as a management engineer: technically sound and commercially justified.',
   city: 'Turin, Italy',
   email: 'kumarabhishekk363@gmail.com',
   links: {
@@ -29,7 +29,7 @@ export const flowWords = [
   'Ollama', 'Claude Code', 'spaCy', 'ScrapeGraphAI', 'XGBoost', 'FastAPI', 'Streamlit', 'SQL', 'PostgreSQL', 'SQLite', 'Docker', 'Git',
   'GitHub Actions', 'TypeScript', 'React', 'REST APIs', 'AWS', 'Power BI', 'DAX', 'MATLAB', 'n8n', 'Zapier',
   'C++', 'C#', 'Automation', 'Data pipelines', 'Quant research', 'Backtesting', 'Copilot', 'Copilot Studio',
-  'Power Apps', 'Power Automate', 'Figma', 'Canva',
+  'Power Apps', 'Power Automate', 'Figma', 'Canva', 'Blender',
 ]
 
 export const heroStats = [
@@ -184,7 +184,7 @@ export const moreSystems = [
 
 export const stackRows = [
   ['Python', 'LLM agents', 'RAG', 'Model Context Protocol', 'Pydantic', 'OpenRouter', 'Ollama', 'Claude Code', 'Microsoft 365 Copilot', 'Copilot Studio', 'ScrapeGraphAI', 'spaCy', 'XGBoost', 'FastAPI', 'Streamlit', 'Machine learning', 'LLM evals', 'Prompt design'],
-  ['SQL', 'PostgreSQL', 'SQL Server', 'SQLite', 'Docker', 'Git', 'TypeScript', 'React', 'Angular', 'REST APIs', 'C', 'C++', 'C#', 'ASP.NET Core', 'MATLAB', 'AWS', 'Power BI', 'Power Apps', 'Power Automate', 'DAX', 'Tableau', 'Excel', 'n8n', 'Zapier', 'JIRA', 'Notion', 'Figma', 'Canva'],
+  ['SQL', 'PostgreSQL', 'SQL Server', 'SQLite', 'Docker', 'Git', 'TypeScript', 'React', 'Angular', 'REST APIs', 'C', 'C++', 'C#', 'ASP.NET Core', 'MATLAB', 'AWS', 'Power BI', 'Power Apps', 'Power Automate', 'DAX', 'Tableau', 'Excel', 'n8n', 'Zapier', 'JIRA', 'Notion', 'Figma', 'Canva', 'Blender'],
 ]
 
 // The tools grid in the Stack section.
@@ -194,7 +194,7 @@ export const tools = [
   { title: 'Automation and integration', items: ['n8n', 'Zapier', 'Model Context Protocol', 'ScrapeGraphAI', 'REST APIs'] },
   { title: 'Engineering', items: ['Python', 'TypeScript', 'React', 'FastAPI', 'Docker', 'Git', 'GitHub Actions'] },
   { title: 'Data and machine learning', items: ['SQL Server', 'PostgreSQL', 'SQLite', 'XGBoost', 'Streamlit', 'Tableau', 'MATLAB'] },
-  { title: 'Design and collaboration', items: ['Figma', 'Canva', 'Notion', 'JIRA', 'Trello', 'Asana'] },
+  { title: 'Design and collaboration', items: ['Figma', 'Canva', 'Blender', 'Notion', 'JIRA', 'Trello', 'Asana'] },
 ]
 
 // Earlier portfolio sites. Each card opens the live site.
@@ -395,8 +395,9 @@ export const certifications = [
 ]
 
 export const about = [
-  'I am a computer engineer focused on agentic AI. I design and build the systems that make language models dependable in practice: orchestration, retrieval, memory, evaluation, and the tooling that connects a model to real software. Each system ships with a benchmark and a baseline, because I would rather measure performance than assume it.',
-  'My background is in data and product delivery. I built Power BI and SQL reporting at Fibzio, then a property platform at OpenSky VR Italia. I now lead technology at Workbloom while completing an M.Sc. in Engineering Management at Politecnico di Torino, where I also serve as president of the Indian Students Association, a community of more than 1,000 students.',
+  'I am an Engineering Management master’s student at Politecnico di Torino, where I also completed a B.Sc. in Computer Engineering. I work at the seam between engineering and business: understanding what an organisation needs, translating it into a technical design, and judging the result by the value it delivers as well as by how well it runs.',
+  'On the technical side, I build agentic AI systems: orchestration, retrieval, memory, evaluation, and the tooling that connects a model to real software, each measured against a benchmark and a baseline. On the business side, my training in finance, strategy and operations lets me weigh cost, risk and return before committing to a build.',
+  'That combination comes from practice as well as study. I built Power BI and SQL reporting at Fibzio and a property platform at OpenSky VR Italia, I now lead technology at Workbloom, and I serve as president of the Politecnico Indian Students Association, a community of more than 1,000 students.',
 ]
 
 export const skills = [
