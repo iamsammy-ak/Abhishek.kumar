@@ -1,33 +1,114 @@
 import { test, expect } from '@playwright/test'
 
-test('readable profile, project search, calculator and CV work under a subdirectory', async ({ page, request }) => {
-  const errors = []; page.on('pageerror', e => errors.push(e.message))
-  await page.goto('./')
-  await expect(page.getByRole('heading', { name: 'Technical depth. Human impact.' })).toBeVisible()
-  await expect(page.locator('.featured-project')).toHaveCount(6)
-  await page.getByRole('searchbox').fill('semantic-cache')
-  await expect(page.locator('.project-directory > a')).toHaveCount(1)
-  await expect(page.locator('.project-directory > a')).toHaveAttribute('href', 'https://github.com/iamsammy-ak/semantic-cache-gateway')
-  await page.getByRole('searchbox').fill('nothing-matches-this')
-  await expect(page.locator('.empty-state')).toBeVisible()
-  await expect(page.locator('.lab-result')).toContainText('5.0')
-  await page.getByRole('slider', { name: 'Human review time' }).press('End')
-  await expect(page.locator('.lab-result')).toContainText('Additional time required')
+const unbuilt = page => page.locator('[data-build]:not([data-built])')
+const noSidewaysScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+
+test('with agents off the whole portfolio is readable straight away', async ({ page, request }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('./?agents=off')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('AbhishekKumar')
+  await expect(page.getByRole('heading', { name: 'Work that ships' })).toBeVisible()
+  await expect(page.locator('.card')).toHaveCount(9)
+  await expect(page.locator('.more-row')).toHaveCount(10)
+  await expect(page.locator('.t-item')).toHaveCount(10)
+  await expect(page.locator('.agent-layer')).toHaveCount(0)
+  await expect(page.locator('#boot')).toHaveCount(0)
+  await expect(page.locator('.card-link').first()).toHaveAttribute('href', 'https://github.com/iamsammy-ak/typed-multi-agent-swarm')
   expect((await request.get('./Abhishek_Kumar_CV.pdf')).headers()['content-type']).toBe('application/pdf')
+  expect((await request.get('./headshot.webp')).ok()).toBeTruthy()
+  expect(await page.locator('body').innerText()).not.toMatch(/coach/i)
+  expect(await noSidewaysScroll(page)).toBeTruthy()
   expect(errors).toEqual([])
-  await expect(page.locator('iframe')).toHaveCount(0)
-  expect(await page.locator('body').innerText()).not.toMatch(/scenic route|3D world|World credits|Explore in 3D/i)
-  await page.screenshot({ path: 'public/social-preview.png' })
-  await page.screenshot({ path: 'artifacts/profile-desktop.png', fullPage: true })
+  await page.screenshot({ path: 'artifacts/desktop-full.png', fullPage: true })
 })
 
-test('mobile and reduced-motion provide the full profile without loading the world', async ({ page }) => {
+test('agents build the page from empty, then leave', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('./?agents=on')
+  await expect(page.locator('html')).toHaveClass(/build-mode/)
+  await expect(page.locator('.hero h1')).toBeHidden()
+  await expect(page.locator('.agent-cursor')).toHaveCount(12)
+  await expect(page.locator('.wire').first()).toBeAttached()
+  await page.screenshot({ path: 'artifacts/desktop-building.png' })
+  await expect(page.locator('#top [data-build]:not([data-built])')).toHaveCount(0, { timeout: 20000 })
+  await expect(page.locator('.hero h1')).toHaveText('AbhishekKumar')
+  await expect(page.locator('.hero h1 .tw-rest')).toHaveCount(0)
+
+  // Walk down the page: each section builds as it comes into view.
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  for (let top = 0; top <= height; top += 500) {
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), top)
+    await page.waitForTimeout(250)
+  }
+  await expect(unbuilt(page)).toHaveCount(0, { timeout: 30000 })
+  await expect(page.locator('.agent-layer')).toHaveCount(0, { timeout: 5000 })
+  await expect(page.locator('html')).not.toHaveClass(/build-mode/)
+  await expect(page.locator('.tw-rest')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
+test('the dock pauses, switches agents off and remembers the choice', async ({ page }) => {
+  await page.goto('./?agents=on')
+  await expect(page.locator('.agent-cursor')).toHaveCount(12)
+  await page.keyboard.press('p')
+  await expect(page.locator('html')).toHaveClass(/agents-paused/)
+  await expect(page.getByRole('button', { name: /Resume/ })).toBeVisible()
+  await page.keyboard.press('p')
+  await expect(page.locator('html')).not.toHaveClass(/agents-paused/)
+
+  await page.getByRole('button', { name: /Agents on/ }).click()
+  await expect(unbuilt(page)).toHaveCount(0)
+  await expect(page.locator('.agent-layer')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Pause/ })).toBeDisabled()
+  expect(await page.evaluate(() => localStorage.getItem('agents'))).toBe('off')
+
+  await page.goto('./')
+  await expect(page.locator('html')).not.toHaveClass(/build-mode/)
+  await expect(page.getByRole('button', { name: /Agents off/ })).toBeVisible()
+})
+
+test('the tour rebuilds the page and scrolls it on its own until stopped', async ({ page }) => {
+  await page.goto('./?agents=off')
+  await page.getByRole('button', { name: /Tour/ }).click()
+  await expect(page.getByRole('button', { name: /Stop tour/ })).toBeVisible({ timeout: 15000 })
+  await expect(page.locator('.agent-cursor')).toHaveCount(12)
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 30000 }).toBeGreaterThan(150)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Tour T' })).toBeVisible()
+  const stoppedAt = await page.evaluate(() => window.scrollY)
+  await page.waitForTimeout(600)
+  expect(await page.evaluate(() => window.scrollY)).toBe(stoppedAt)
+})
+
+test('phones get six cursors and no sideways scroll', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./?agents=on')
+  await expect(page.locator('.agent-cursor')).toHaveCount(6)
+  await expect(page.locator('.hero h1')).toBeVisible({ timeout: 25000 })
+  await page.screenshot({ path: 'artifacts/mobile-building.png' })
+  expect(await noSidewaysScroll(page)).toBeTruthy()
+  await page.goto('./?agents=off')
+  expect(await noSidewaysScroll(page)).toBeTruthy()
+  await page.screenshot({ path: 'artifacts/mobile-full.png', fullPage: true })
+})
+
+test('reduced motion loads the finished page unless agents are asked for', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
-  await expect(page.locator('iframe')).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: 'Technical depth. Human impact.' })).toBeVisible()
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
-  await page.screenshot({ path: 'artifacts/profile-mobile.png', fullPage: true })
+  await expect(page.locator('html')).not.toHaveClass(/build-mode/)
+  await expect(page.locator('.agent-layer')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Work that ships' })).toBeVisible()
+  await page.goto('./?agents=on')
+  await expect(page.locator('html')).toHaveClass(/build-mode/)
+  await expect(page.locator('.agent-cursor')).toHaveCount(12)
 })
 
+test('social preview image', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 630 })
+  await page.goto('./?agents=off')
+  await page.evaluate(() => document.fonts.ready)
+  await page.addStyleTag({ content: '.dock{display:none}.hero-word{animation:none}' })
+  await page.screenshot({ path: 'public/social-preview.png' })
+})

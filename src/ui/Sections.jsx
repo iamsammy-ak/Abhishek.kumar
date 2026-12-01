@@ -1,0 +1,161 @@
+import { ArrowUpRight, Download, Mail, MapPin } from 'lucide-react'
+import {
+  person, heroStats, workStats, agentSystems, hackathonBuilds, moreSystems,
+  stackRows, record, certificates, about, skills, principles,
+} from '../content.js'
+
+// lucide-react no longer ships brand marks, so these two are drawn here.
+const GitHubMark = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg>
+const LinkedInMark = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.32 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.1 20.45H3.54V9H7.1v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
+
+export function Header() {
+  return <header className="site-header">
+    <a className="brand" href="#top" data-build="type" data-label="logo">{person.brand[0]}<i>.</i>{person.brand[1]}</a>
+    <nav aria-label="Main navigation" data-build="type" data-label="nav">
+      <a href="#work">Work</a><a href="#stack">Stack</a><a href="#record">Record</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a className="btn btn-ghost btn-small" href={person.links.cv} download data-build="pop" data-label="button"><Download size={15} aria-hidden="true" />Download CV</a>
+  </header>
+}
+
+export function Hero() {
+  return <section id="top" className="hero">
+    <div className="hero-word" data-build="wipe" aria-hidden="true">PORTFOLIO</div>
+    <div className="hero-figure" data-build="pop" data-label="photo">
+      <img src="./headshot.webp" alt="Abhishek Kumar in a pinstripe suit" width="950" height="1980" fetchPriority="high" />
+    </div>
+    <div className="hero-intro">
+      <p className="hello" data-build="type">Hello, I’m</p>
+      <h1 data-build="type" data-label="h1">Abhishek<br />Kumar</h1>
+      <p className="role" data-build="type">{person.role}</p>
+      <p className="bio" data-build="type">I build agentic AI systems: orchestration, retrieval, memory and evaluation, each one benchmarked.</p>
+      <a className="btn" href="#work" data-build="pop" data-label="button">View work</a>
+      <p className="based" data-build="type"><MapPin size={14} aria-hidden="true" />Based in {person.city}</p>
+    </div>
+    <ul className="hero-stats">
+      {heroStats.map(stat => <li key={stat.value} data-build="pop" data-label="stat"><strong>{stat.value}</strong><span>{stat.label}</span></li>)}
+    </ul>
+  </section>
+}
+
+function Card({ project }) {
+  return <article className="card" data-build="pop">
+    <p className="card-kind">{project.place && <span className="place">{project.place}</span>}{project.kind}</p>
+    <h4>{project.name}</h4>
+    <p className="card-summary">{project.summary}</p>
+    <ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
+    <div className="chips">{project.tech.map(item => <span className="chip" key={item}>{item}</span>)}</div>
+    {project.href && <a className="card-link" href={project.href} target="_blank" rel="noreferrer">Code on GitHub<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> for {project.name}</span></a>}
+  </article>
+}
+
+export function Work() {
+  return <section id="work" className="section">
+    <div className="section-head">
+      <h2 className="display" data-build="wipe" data-label="h2">Work that ships</h2>
+      <div className="section-aside">
+        <p data-build="type">Agent systems and machine learning, built to be run and measured. Every number here comes from a benchmark in the repository or a result on the day.</p>
+        <ul className="mini-stats">
+          {workStats.map(stat => <li key={stat.value} data-build="pop" data-label="stat"><strong>{stat.value}</strong><span>{stat.label}</span></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div className="group-head"><h3 data-build="type">Agent systems</h3><p data-build="type">The parts a dependable agent needs: orchestration, retrieval, tools, durability, evaluation and memory.</p></div>
+    <div className="cards">{agentSystems.map(project => <Card key={project.slug} project={project} />)}</div>
+
+    <div className="group-head"><h3 data-build="type">Machine learning, on a deadline</h3><p data-build="type">Three hackathons in 2026, three podiums.</p></div>
+    <div className="cards">{hackathonBuilds.map(project => <Card key={project.name} project={project} />)}</div>
+
+    <div className="group-head"><h3 data-build="type">More from the lab</h3><p data-build="type">Retrieval, security, tooling and applied assistants.</p></div>
+    <div className="more">
+      {moreSystems.map(item => <a className="more-row" key={item.slug} href={item.href} target="_blank" rel="noreferrer" data-build="pop" data-label="row">
+        <strong>{item.name}</strong><ArrowUpRight size={17} aria-hidden="true" /><span>{item.text}</span>
+      </a>)}
+    </div>
+    <a className="btn btn-ghost all-repos" href={person.links.github} target="_blank" rel="noreferrer" data-build="pop" data-label="button"><GitHubMark />All repositories on GitHub</a>
+  </section>
+}
+
+function Marquee({ items, alt, seconds }) {
+  return <div className={`marquee${alt ? ' alt' : ''}`} data-build="wipe" data-label="marquee" style={{ '--dur': `${seconds}s` }}>
+    <div className="marquee-track">
+      {[0, 1].map(copy => <ul className="marquee-group" key={copy} aria-hidden={copy === 1 || undefined}>
+        {items.map(item => <li className="marquee-item" key={item}>{item}</li>)}
+      </ul>)}
+    </div>
+  </div>
+}
+
+export function Stack() {
+  return <section id="stack" className="stack">
+    <div className="stack-head">
+      <h2 className="display" data-build="wipe" data-label="h2">The stack</h2>
+      <p data-build="type">The tools behind the work. Hover a row to stop it.</p>
+    </div>
+    <Marquee items={stackRows[0]} seconds={58} />
+    <Marquee items={stackRows[1]} seconds={84} alt />
+  </section>
+}
+
+export function Record() {
+  return <section id="record" className="section">
+    <div className="section-head">
+      <h2 className="display" data-build="wipe" data-label="h2">The record</h2>
+      <div className="section-aside"><p data-build="type">Hackathons, experience and education, newest first.</p></div>
+    </div>
+    <ol className="timeline">
+      {record.map(item => <li className={`t-item${item.place ? ' is-podium' : ''}`} key={item.title} data-build="pop" data-label="entry">
+        <p className="t-date">{item.date}</p>
+        <span className="t-rail" aria-hidden="true" />
+        <div className="t-body">
+          <p className="t-type">{item.type}{item.place && <span className="place">{item.place}</span>}</p>
+          <h3>{item.title}<span>{item.org}</span></h3>
+          <p>{item.text}</p>
+        </div>
+      </li>)}
+    </ol>
+    <p className="certificates" data-build="type"><strong>Certificates</strong>{certificates.join(', ')}</p>
+  </section>
+}
+
+export function About() {
+  return <section id="about" className="section">
+    <div className="section-head">
+      <h2 className="display" data-build="wipe" data-label="h2">About</h2>
+    </div>
+    <div className="about-grid">
+      <div className="portrait" data-build="pop" data-label="photo"><img src="./portrait.webp" alt="Abhishek Kumar, smiling" width="960" height="1130" decoding="async" /></div>
+      <div className="about-text">{about.map(paragraph => <p key={paragraph} data-build="type">{paragraph}</p>)}</div>
+    </div>
+    <div className="skills">
+      {skills.map(group => <div key={group.title} data-build="pop" data-label="skills"><h3>{group.title}</h3><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
+    </div>
+    <div className="group-head"><h3 data-build="type">Four principles I work by</h3></div>
+    <div className="principles">
+      {principles.map(item => <div key={item.title} data-build="pop" data-label="principle"><h4>{item.title}</h4><p>{item.text}</p></div>)}
+    </div>
+  </section>
+}
+
+export function Contact() {
+  return <section id="contact" className="section contact">
+    <div className="cta" data-build="pop" data-label="cta">
+      <div>
+        <h2>Let’s build something that ships.</h2>
+        <p>Tell me about the agent, retrieval or machine learning problem you’re working on.</p>
+        <a className="btn btn-dark" href={`mailto:${person.email}`}><Mail size={17} aria-hidden="true" />Email me</a>
+      </div>
+      <ul className="cta-links">
+        <li><a href={`mailto:${person.email}`}><span>{person.email}</span><ArrowUpRight size={18} aria-hidden="true" /></a></li>
+        <li><a href={person.links.github} target="_blank" rel="noreferrer"><span><GitHubMark />GitHub</span><ArrowUpRight size={18} aria-hidden="true" /></a></li>
+        <li><a href={person.links.linkedin} target="_blank" rel="noreferrer"><span><LinkedInMark />LinkedIn</span><ArrowUpRight size={18} aria-hidden="true" /></a></li>
+        <li><a href={person.links.cv} download><span><Download size={18} aria-hidden="true" />Download CV</span><ArrowUpRight size={18} aria-hidden="true" /></a></li>
+      </ul>
+    </div>
+    <footer className="site-footer">
+      <p data-build="type">{person.name}, {person.city}</p>
+      <p data-build="type">This page is built live by robot cursors. Press T to watch it again.</p>
+    </footer>
+  </section>
+}
