@@ -97,6 +97,15 @@ test('phones get six cursors and no sideways scroll', async ({ page }) => {
   await expect(page.locator('.agent-cursor')).toHaveCount(6)
   await expect(page.locator('.hero h1')).toBeVisible({ timeout: 25000 })
   await page.screenshot({ path: 'artifacts/mobile-building.png' })
+
+  // The links are hidden behind the menu here; the build must still finish.
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  for (let top = 0; top <= height; top += 700) {
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), top)
+    await page.waitForTimeout(120)
+  }
+  await expect(unbuilt(page)).toHaveCount(0, { timeout: 30000 })
+  await expect(page.locator('.agent-layer')).toHaveCount(0, { timeout: 5000 })
   expect(await noSidewaysScroll(page)).toBeTruthy()
   await page.goto('./?agents=off')
   expect(await noSidewaysScroll(page)).toBeTruthy()
@@ -121,3 +130,27 @@ test('social preview image', async ({ page }) => {
   await page.addStyleTag({ content: '.dock{display:none}.hero-word{animation:none}' })
   await page.screenshot({ path: 'public/social-preview.png' })
 })
+
+test('phones and small tablets get a menu that opens and jumps to a section', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./?agents=off')
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  await expect(nav).toBeHidden()
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  await expect(nav).toBeVisible()
+  await nav.getByRole('link', { name: 'Record' }).click()
+  await expect(nav).toBeHidden()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000)
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  await page.keyboard.press('Escape')
+  await expect(nav).toBeHidden()
+})
+
+for (const [name, width, height] of [['small phone', 360, 740], ['tablet upright', 768, 1024], ['tablet sideways', 1024, 768]]) {
+  test(`no sideways scroll on a ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('./?agents=off')
+    await expect(page.getByRole('heading', { name: 'Work that ships' })).toBeAttached()
+    expect(await noSidewaysScroll(page)).toBeTruthy()
+  })
+}

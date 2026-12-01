@@ -1,4 +1,5 @@
-import { ArrowUpRight, Download, Mail, MapPin } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Download, Mail, MapPin, Menu, X } from 'lucide-react'
 import { TextGlitch } from './Effects.jsx'
 import {
   person, heroStats, workStats, agentSystems, hackathonBuilds, moreSystems,
@@ -11,12 +12,27 @@ const GitHubMark = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="c
 const LinkedInMark = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.32 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.1 20.45H3.54V9H7.1v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
 
 export function Header() {
+  // On phones and small tablets the links live in a panel opened by the menu button.
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = event => { if (event.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   return <header className="site-header">
     <a className="brand" href="#top" data-build="type" data-label="logo">{person.brand[0]}<i>.</i>{person.brand[1]}</a>
-    <nav aria-label="Main navigation" data-build="type" data-label="nav">
+    <nav id="site-nav" className={open ? 'is-open' : ''} aria-label="Main navigation" data-build="type" data-label="nav" onClick={() => setOpen(false)}>
       <a href="#work">Work</a><a href="#portfolios">Portfolios</a><a href="#stack">Stack</a><a href="#record">Record</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
-    <a className="btn btn-ghost btn-small" href={person.links.cv} download data-build="pop" data-label="button"><Download size={15} aria-hidden="true" />Download CV</a>
+    <div className="header-actions">
+      <a className="btn btn-ghost btn-small" href={person.links.cv} download data-build="pop" data-label="button"><Download size={15} aria-hidden="true" />Download CV</a>
+      <button type="button" className="menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(value => !value)} data-build="pop" data-label="button">
+        {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+        <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+      </button>
+    </div>
   </header>
 }
 

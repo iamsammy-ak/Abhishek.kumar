@@ -128,11 +128,13 @@ export function createEngine({ onDone } = {}) {
     item.el.addEventListener('animationend', clear)
   }
 
-  // Anything the reader has already scrolled past appears at once.
+  // Anything the reader has already scrolled past appears at once. So does
+  // anything with no box at all (the navigation is hidden on small screens):
+  // it can never scroll into view, and would otherwise keep the build open forever.
   function sweepPast() {
     for (const item of items) {
       if (item.state !== IDLE && item.state !== QUEUED) continue
-      if (item.el.getBoundingClientRect().bottom < 0) settle(item, false)
+      if (!item.el.getClientRects().length || item.el.getBoundingClientRect().bottom < 0) settle(item, false)
     }
   }
 

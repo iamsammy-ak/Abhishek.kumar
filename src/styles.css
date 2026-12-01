@@ -64,10 +64,12 @@ main { position: relative; z-index: 1; }
 
 .site-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px var(--gutter) 26px; background: linear-gradient(var(--bg) 70%, transparent); pointer-events: none; }
 .site-header > * { pointer-events: auto; }
-.brand { font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.menu-button { display: none; }
 .brand i { font-style: normal; color: var(--red); }
 .site-header nav { display: flex; gap: clamp(16px, 2.4vw, 34px); font: 500 13px/1 var(--mono); color: var(--muted); }
-.site-header nav a { padding: 8px 0; transition: color .15s; }
+.site-header nav a { padding: 14px 0; transition: color .15s; }
 .site-header nav a:hover { color: var(--text); }
 .site-header nav a:active { color: var(--red); }
 
@@ -296,6 +298,28 @@ main { position: relative; z-index: 1; }
 
 /* ---- smaller screens ---------------------------------------------------- */
 
+/* Tablets held sideways: the three-column hero stays, with a smaller photo and
+   type so the introduction is not squeezed into a narrow strip. */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .hero-figure { height: min(96svh, 860px); margin-bottom: max(-20svh, -190px); }
+  .hero h1 { font-size: clamp(52px, 6vw, 72px); }
+  .role { font-size: clamp(20px, 2.2vw, 26px); }
+  .bio { font-size: 15px; }
+}
+
+/* Upright tablets: two portfolio cards per row, and a card left alone on its
+   row spans the full width so its preview is shown whole. Wider than that, three fit. */
+@media (min-width: 641px) and (max-width: 899px) {
+  .folios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .folio:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Touch screens: larger targets for fingers. */
+@media (pointer: coarse) {
+  .dock button { height: 44px; padding: 0 14px; }
+  .btn-small { height: 42px; }
+}
+
 @media (max-width: 1080px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skills, .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -303,12 +327,19 @@ main { position: relative; z-index: 1; }
   .hero-stats { width: min(100%, 210px); }
   .t-item { grid-template-columns: 150px 44px minmax(0, 1fr); }
   .tools, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .folios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
-  .site-header nav { display: none; }
+  /* The links become a drop-down panel, opened by the menu button. */
+  .menu-button { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--text); transition: background-color .15s, border-color .15s; }
+  .menu-button:hover { background: var(--panel); border-color: var(--dim); }
+  .menu-button:active { background: var(--line); }
+  .menu-button:focus-visible { border-radius: 999px; }
+  .site-header nav { position: absolute; top: 100%; left: var(--gutter); right: var(--gutter); display: none; flex-direction: column; gap: 0; margin-top: -16px; padding: 6px 20px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); box-shadow: 0 18px 44px rgba(0, 0, 0, .65); font-size: 15px; color: var(--text); }
+  .site-header nav.is-open { display: flex; }
+  .site-header nav a { padding: 16px 0; border-top: 1px solid var(--line); }
+  .site-header nav a:first-child { border-top: 0; }
   .hero { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; padding-top: 76px; }
   .hero-word { top: 96px; font-size: 21.6vw; transform: translateX(-50%) scaleY(1.55); }
   .hero-figure { grid-column: 1; grid-row: 1; justify-self: center; height: min(92svh, 760px); margin: 34px 0 0; }
