@@ -157,7 +157,7 @@ main { position: relative; z-index: 1; }
 
 .folios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .folio { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); transition: border-color .2s, translate .2s; }
-.folio img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); transition: scale .4s; }
+.folio img { width: 100%; height: auto; aspect-ratio: 21 / 10; object-fit: cover; border-bottom: 1px solid var(--line); transition: scale .4s; }
 .folio-body { display: flex; flex: 1; flex-direction: column; padding: 22px 24px 20px; }
 .folio h3 { font: 400 27px/1.06 var(--display); text-transform: uppercase; letter-spacing: 0.012em; }
 .folio p { margin: 10px 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }

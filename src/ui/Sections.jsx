@@ -87,7 +87,7 @@ export function Portfolios() {
     </div>
     <div className="folios">
       {portfolios.map(item => <a className="folio" key={item.href} href={item.href} target="_blank" rel="noreferrer" data-build="pop" data-label="site" data-wf-solid="">
-        <img src={item.image} alt={`Preview of the portfolio: ${item.name}`} width="960" height="600" decoding="async" />
+        <img src={item.image} alt={`Preview of the portfolio: ${item.name}`} width="1260" height="600" decoding="async" />
         <div className="folio-body">
           <h3>{item.name}</h3>
           <p>{item.text}</p>

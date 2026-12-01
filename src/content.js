@@ -26,7 +26,7 @@ export const flowWords = [
   'Fine-tuning', 'Inference', 'Multimodal', 'Computer vision', 'NLP', 'Classification', 'Reranking', 'BM25',
   'Knowledge graphs', 'Semantic cache', 'Guardrails', 'Evals', 'LLM-as-judge', 'Prompt design',
   'Context engineering', 'Orchestration', 'State machines', 'Benchmarks', 'Python', 'Pydantic', 'OpenRouter',
-  'Ollama', 'Claude Code', 'spaCy', 'ScrapeGraphAI', 'XGBoost', 'FastAPI', 'Streamlit', 'SQL', 'PostgreSQL', 'SQLite', 'Docker', 'Git',
+  'Ollama', 'Claude Code', 'ScrapeGraphAI', 'XGBoost', 'FastAPI', 'Streamlit', 'SQL', 'PostgreSQL', 'SQLite', 'Docker', 'Git',
   'GitHub Actions', 'TypeScript', 'React', 'REST APIs', 'AWS', 'Power BI', 'DAX', 'MATLAB', 'n8n', 'Zapier',
   'C++', 'C#', 'Automation', 'Data pipelines', 'Quant research', 'Backtesting', 'Copilot', 'Copilot Studio',
   'Power Apps', 'Power Automate', 'Figma', 'Canva', 'Blender',
@@ -183,7 +183,7 @@ export const moreSystems = [
 ].map(([slug, name, text]) => ({ slug, name, text, href: `${github}/${slug}` }))
 
 export const stackRows = [
-  ['Python', 'LLM agents', 'RAG', 'Model Context Protocol', 'Pydantic', 'OpenRouter', 'Ollama', 'Claude Code', 'Microsoft 365 Copilot', 'Copilot Studio', 'ScrapeGraphAI', 'spaCy', 'XGBoost', 'FastAPI', 'Streamlit', 'Machine learning', 'LLM evals', 'Prompt design'],
+  ['Python', 'LLM agents', 'RAG', 'Model Context Protocol', 'Pydantic', 'OpenRouter', 'Ollama', 'Claude Code', 'Microsoft 365 Copilot', 'Copilot Studio', 'ScrapeGraphAI', 'XGBoost', 'FastAPI', 'Streamlit', 'Machine learning', 'LLM evals', 'Prompt design'],
   ['SQL', 'PostgreSQL', 'SQL Server', 'SQLite', 'Docker', 'Git', 'TypeScript', 'React', 'Angular', 'REST APIs', 'C', 'C++', 'C#', 'ASP.NET Core', 'MATLAB', 'AWS', 'Power BI', 'Power Apps', 'Power Automate', 'DAX', 'Tableau', 'Excel', 'n8n', 'Zapier', 'JIRA', 'Notion', 'Figma', 'Canva', 'Blender'],
 ]
 
@@ -202,7 +202,7 @@ export const portfolios = [
   {
     name: 'A portfolio you ride through',
     text: 'A scroll-driven 3D street at golden hour.',
-    tech: ['three.js', 'React Three Fiber'],
+    tech: ['three.js', 'React Three Fiber', 'Blender'],
     image: './portfolios/street.webp',
     href: 'https://iamsammy-ak.github.io/ai-portfolio/',
   },
@@ -215,7 +215,7 @@ export const portfolios = [
   },
   {
     name: 'Part engineer, part machine',
-    text: 'A portrait-led portfolio that reveals more as you move and scroll.',
+    text: 'A portrait that shifts from human to machine as you move and scroll.',
     tech: ['HTML', 'JavaScript'],
     image: './portfolios/machine.webp',
     href: 'https://iamsammy-ak.github.io/portfolio2/',
